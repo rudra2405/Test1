@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Clock</title>
+  <style>
+    #clock {
+      font-size: 40px;
+      font-family: 'Courier New', Courier, monospace;
+      text-align: center;
+    }
+
+    .Clock {
+      margin-top: 20%;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <h1 style="text-align:center;margin-top:20%">Digital Clock</h1>
+
+  <div id="clock">
+    00:00:00
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+
+      document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+
+    setInterval(updateClock, 1000);
+    // updateClock(); // run immediately to avoid 1-sec delay
+  </script>
+
+</body>
+
+</html>

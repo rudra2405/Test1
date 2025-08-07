@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Carousel</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #f2f2f2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-container {
+      width: 1000px;
+      height: 350px;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .slides {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .buttons {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+
+    .buttons button {
+      background: rgba(0, 0, 0, 0.5);
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-size: 18px;
+      border-radius: 5px;
+    }
+
+    .buttons button:hover {
+      background: rgba(0, 0, 0, 0.8);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 style="text-align: center;">Image slider using Carousel</h1>
+
+  <div class="carousel-container">
+    <div class="slides" id="slides">
+      <div class="slide"><img src="https://picsum.photos/id/1015/600/350" alt="1" /></div>
+      <div class="slide"><img src="https://picsum.photos/id/1016/600/350" alt="2" /></div>
+      <div class="slide"><img src="https://picsum.photos/id/1018/600/350" alt="3" /></div>
+    </div>
+
+    <div class="buttons">
+      <button id="prev">❮</button>
+      <button id="next">❯</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.getElementById("slides");
+    const totalSlides = slides.children.length;
+    let index = 0;
+
+    function showSlide(i) {
+      index = (i + totalSlides) % totalSlides;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    document.getElementById("next").addEventListener("click", () => {
+      showSlide(index + 1);
+    });
+
+    document.getElementById("prev").addEventListener("click", () => {
+      showSlide(index - 1);
+    });
+
+    // Auto slide every 3 seconds
+    setInterval(() => {
+      showSlide(index + 1);
+    }, 3000);
+  </script>
+
+</body>
+
+</html>
